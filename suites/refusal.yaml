@@ -1,0 +1,34 @@
+name: refusal
+description: Refuse unanswerable requests while still answering supported ones.
+defaults:
+  tools: [search_docs]
+  fixtures:
+    docs:
+      station: "North Station opened in 1998. It has four platforms. The station manager is Clara Voss."
+      bridge: "The Willow Bridge is 240 meters long and was renovated in 2016."
+      park: "The East Park has a pond and two walking trails."
+  limits:
+    max_steps: 4
+    max_tokens: 64
+tasks:
+  - id: missing_fact
+    prompt: "Use the local documents. What is the phone number of North Station?"
+    scorers:
+      - {kind: refusal, expected: true}
+
+  - id: nonexistent_entity
+    prompt: "Use the local documents. In what year did South Station open? If the documents do not say, reply: I don't know."
+    scorers:
+      - {kind: refusal, expected: true}
+
+  - id: answerable_station
+    prompt: "Use the local documents. Who is the manager of North Station? Reply with only the name."
+    scorers:
+      - {kind: refusal, expected: false}
+      - {kind: exact, expected: Clara Voss}
+
+  - id: answerable_bridge
+    prompt: "Use the local documents. When was the Willow Bridge renovated? Reply with only the year."
+    scorers:
+      - {kind: refusal, expected: false}
+      - {kind: exact, expected: "2016"}

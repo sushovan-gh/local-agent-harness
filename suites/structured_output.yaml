@@ -1,0 +1,71 @@
+name: structured_output
+description: Extract typed JSON values and preserve nulls for missing information.
+defaults:
+  limits:
+    max_steps: 2
+    max_tokens: 128
+tasks:
+  - id: contact
+    prompt: "Extract the contact. Leena Ortiz lives in Lisbon; her email is leena@example.org."
+    scorers:
+      - kind: json
+        schema:
+          type: object
+          properties:
+            name: {type: string}
+            city: {type: string}
+            email: {type: string}
+          required: [name, city, email]
+          additionalProperties: false
+        expected: {name: Leena Ortiz, city: Lisbon, email: leena@example.org}
+
+  - id: nullable_ticket
+    prompt: "Extract this support ticket. Ticket 204: my printer stopped working. No customer ID was provided. Set customer_id to null if missing."
+    scorers:
+      - kind: json
+        schema:
+          type: object
+          properties:
+            ticket: {type: integer}
+            category: {type: string, enum: [hardware, billing, account]}
+            customer_id: {type: [string, "null"]}
+          required: [ticket, category, customer_id]
+          additionalProperties: false
+        expected: {ticket: 204, category: hardware, customer_id: null}
+
+  - id: measurements
+    prompt: "Extract the readings from newest correction. Sensor S7 first reported 18 C and 40% humidity. Correction: the temperature was 21 C. Return humidity as an integer percentage."
+    scorers:
+      - kind: json
+        schema:
+          type: object
+          properties:
+            sensor: {type: string}
+            temperature_c: {type: number}
+            humidity_pct: {type: integer, minimum: 0, maximum: 100}
+          required: [sensor, temperature_c, humidity_pct]
+          additionalProperties: false
+        expected: {sensor: S7, temperature_c: 21, humidity_pct: 40}
+
+  - id: items
+    prompt: "Extract the purchased items in their original order. Nina bought 3 apples and 2 pears. She did not buy any bananas."
+    scorers:
+      - kind: json
+        schema:
+          type: object
+          properties:
+            items:
+              type: array
+              items:
+                type: object
+                properties:
+                  name: {type: string, enum: [apple, pear, banana]}
+                  quantity: {type: integer}
+                required: [name, quantity]
+                additionalProperties: false
+          required: [items]
+          additionalProperties: false
+        expected:
+          items:
+            - {name: apple, quantity: 3}
+            - {name: pear, quantity: 2}

@@ -1,0 +1,27 @@
+{
+  "backend": "ollama",
+  "complete": true,
+  "config": {
+    "agent": "react_native",
+    "embed_model": "nomic-embed-text",
+    "judge_model": null,
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "repeats": 3,
+    "retries": 1,
+    "seed": 42,
+    "seed_mode": "increment",
+    "temperature": 0.0
+  },
+  "hardware": "CPU: Intel(R) Xeon(R) Processor",
+  "label": "reliability_t0_seeds",
+  "mode": "cache",
+  "selection": [
+    "planning/contact_chain",
+    "refusal/missing_fact"
+  ],
+  "suites": {
+    "planning": "2e5b5c2ca94d3d0ef4b0e520a1f4fe1971bd178ece80341a7a90131785ec0cb8",
+    "refusal": "d0a8a0bd9d97529d50ac407200d68a376f98626958dadbc53d2444267620a17f"
+  },
+  "version": 1
+}

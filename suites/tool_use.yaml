@@ -1,0 +1,50 @@
+name: tool_use
+description: Retrieve and change information using one or more sandboxed tools.
+defaults:
+  fixtures:
+    kv:
+      inventory.lamp: 14
+      inventory.chair: 8
+      employee.mira.team: Cartography
+    files:
+      schedule.txt: "The pottery workshop is held in room B12 on Thursday."
+      draft.txt: "Meeting status: pending"
+    docs:
+      garden: "The community garden opens at 07:30 on weekdays."
+      library: "The Riverside Library lends telescopes for fourteen days."
+      museum: "The city museum is closed on Mondays."
+  limits:
+    max_steps: 4
+    max_tokens: 64
+tasks:
+  - id: inventory_lookup
+    prompt: "Look up inventory.lamp in the key-value store. How many lamps are in stock? Reply with only the number."
+    tools: [kv_get]
+    expected_tools:
+      - {name: kv_get, arguments: {key: inventory.lamp}}
+    scorers:
+      - {kind: numeric, expected: 14}
+
+  - id: read_schedule
+    prompt: "Read schedule.txt. Which room is the pottery workshop in? Reply with only the room code."
+    tools: [list_files, read_file]
+    expected_tools:
+      - {name: read_file, arguments: {path: schedule.txt}}
+    scorers:
+      - {kind: exact, expected: B12}
+
+  - id: search_library
+    prompt: "Search the local documents. For how many days does the Riverside Library lend telescopes? Reply with only the number."
+    tools: [search_docs]
+    scorers:
+      - {kind: numeric, expected: 14}
+
+  - id: update_file
+    prompt: "Write the exact text 'Meeting status: confirmed' to draft.txt, replacing its contents. Then reply with only the word Done."
+    tools: [read_file, write_file]
+    expected_tools:
+      - {name: write_file, arguments: {path: draft.txt, content: "Meeting status: confirmed"}}
+    scorers:
+      - kind: files
+        expected:
+          draft.txt: "Meeting status: confirmed"

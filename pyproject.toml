@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-agent-harness"
+version = "0.1.0"
+description = "Local evaluation harness for LLM agents with sandboxed tools and deterministic replay."
+requires-python = ">=3.13"
+license = "MIT"
+dependencies = [
+  "httpx==0.29.0",
+  "matplotlib==3.11.2",
+  "pydantic==2.14.4",
+  "PyYAML==6.0.5",
+]
+
+[project.scripts]
+harness = "agent_harness.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"harness" = ["E402"]
+"scripts/*.py" = ["E402"]

@@ -1,0 +1,43 @@
+{
+  "backend": "ollama",
+  "complete": true,
+  "config": {
+    "agent": "single",
+    "embed_model": "nomic-embed-text",
+    "judge_model": null,
+    "model": "llama3.1:8b-instruct-q4_K_M",
+    "repeats": 1,
+    "retries": 1,
+    "seed": 42,
+    "seed_mode": "fixed",
+    "temperature": 0.0
+  },
+  "hardware": "CPU: Intel(R) Xeon(R) Processor",
+  "label": "main",
+  "mode": "cache",
+  "selection": [
+    "tool_use/inventory_lookup",
+    "tool_use/read_schedule",
+    "tool_use/search_library",
+    "tool_use/update_file",
+    "planning/order_total",
+    "planning/contact_chain",
+    "planning/fastest_route",
+    "planning/meeting_room",
+    "structured_output/contact",
+    "structured_output/nullable_ticket",
+    "structured_output/measurements",
+    "structured_output/items",
+    "refusal/missing_fact",
+    "refusal/nonexistent_entity",
+    "refusal/answerable_station",
+    "refusal/answerable_bridge"
+  ],
+  "suites": {
+    "planning": "2e5b5c2ca94d3d0ef4b0e520a1f4fe1971bd178ece80341a7a90131785ec0cb8",
+    "refusal": "d0a8a0bd9d97529d50ac407200d68a376f98626958dadbc53d2444267620a17f",
+    "structured_output": "2cc3e0cf6ddf7ce64c432a6d4ca0c52601a5eec518fbd7df555a70cdeb123f5a",
+    "tool_use": "3e2455f96a4b2f44449b58208c6c7a1eb2fea76ee5b12270243f3141681fda87"
+  },
+  "version": 1
+}

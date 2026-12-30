@@ -1,0 +1,71 @@
+# Sequential CPU benchmark. All runs record independent live model calls.
+defaults:
+  seed: 42
+  retries: 1
+
+groups:
+  - name: main
+    models:
+      - qwen2.5:7b-instruct-q4_K_M
+      - llama3.1:8b-instruct-q4_K_M
+    agents: [single, react, react_native]
+    suites:
+      - ../suites/tool_use.yaml
+      - ../suites/planning.yaml
+      - ../suites/structured_output.yaml
+      - ../suites/refusal.yaml
+    temperature: 0.0
+    repeats: 1
+    seed_mode: fixed
+
+  - name: reliability_t0
+    models:
+      - qwen2.5:7b-instruct-q4_K_M
+      - llama3.1:8b-instruct-q4_K_M
+    agents: [react_native]
+    suites:
+      - ../suites/tool_use.yaml
+      - ../suites/planning.yaml
+      - ../suites/structured_output.yaml
+      - ../suites/refusal.yaml
+    tasks:
+      - tool_use/inventory_lookup
+      - planning/contact_chain
+      - structured_output/contact
+      - refusal/missing_fact
+    temperature: 0.0
+    repeats: 3
+    seed_mode: fixed
+
+  - name: reliability_t07
+    models:
+      - qwen2.5:7b-instruct-q4_K_M
+      - llama3.1:8b-instruct-q4_K_M
+    agents: [react_native]
+    suites:
+      - ../suites/tool_use.yaml
+      - ../suites/planning.yaml
+      - ../suites/structured_output.yaml
+      - ../suites/refusal.yaml
+    tasks:
+      - tool_use/inventory_lookup
+      - planning/contact_chain
+      - structured_output/contact
+      - refusal/missing_fact
+    temperature: 0.7
+    repeats: 3
+    seed_mode: increment
+
+  - name: reliability_t0_seeds
+    models:
+      - qwen2.5:7b-instruct-q4_K_M
+    agents: [react_native]
+    suites:
+      - ../suites/planning.yaml
+      - ../suites/refusal.yaml
+    tasks:
+      - planning/contact_chain
+      - refusal/missing_fact
+    temperature: 0.0
+    repeats: 3
+    seed_mode: increment
