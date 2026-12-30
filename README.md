@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/sushovan-gh/local-agent-harness/actions/workflows/ci.yml/badge.svg)](https://github.com/sushovan-gh/local-agent-harness/actions/workflows/ci.yml) ![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white) ![Ollama](https://img.shields.io/badge/Ollama-Local%20LLM-000000?logo=ollama&logoColor=white) ![uv](https://img.shields.io/badge/uv-Package%20Manager-DE5FE9) ![License: MIT](https://img.shields.io/badge/License-MIT-green)
 
-> Part of my [AI Engineering Portfolio](https://github.com/sushovan-gh/ai-engineering-portfolio).
+> Part of my [AI engineering portfolio](https://github.com/sushovan-gh).
 
 A small, reusable evaluation harness for local LLM agents. Write tasks in YAML, run them against any tool-capable [Ollama](https://ollama.com/) model, and score the answers and the resulting environment with deterministic rules. Every model call is recorded, so the same run can be replayed in CI without a model server. No API keys are required.
 
