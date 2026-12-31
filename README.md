@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/sushovan-gh/local-agent-harness/actions/workflows/ci.yml/badge.svg)](https://github.com/sushovan-gh/local-agent-harness/actions/workflows/ci.yml) ![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white) ![Ollama](https://img.shields.io/badge/Ollama-Local%20LLM-000000?logo=ollama&logoColor=white) ![uv](https://img.shields.io/badge/uv-Package%20Manager-DE5FE9) ![License: MIT](https://img.shields.io/badge/License-MIT-green)
 
+![Local agent harness, 150 recorded runs: Qwen succeeded on 37.5% of tasks with a single call, 68.8% with prompted ReAct and 81.2% with native tools; Llama succeeded on 37.5%, 81.2% and 68.8% respectively.](docs/assets/hero.png)
+
 > Part of my [AI engineering portfolio](https://github.com/sushovan-gh).
 
 A small, reusable evaluation harness for local LLM agents. Write tasks in YAML, run them against any tool-capable [Ollama](https://ollama.com/) model, and score the answers and the resulting environment with deterministic rules. Every model call is recorded, so the same run can be replayed in CI without a model server. No API keys are required.
